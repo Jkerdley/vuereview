@@ -1,35 +1,115 @@
-# basket
+# Vue Reviews
 
-This template should help get you started developing with Vue 3 in Vite.
+![Vue.js](https://img.shields.io/badge/Vue.js-3.x-42b883)
 
-## Recommended IDE Setup
+![Vite](https://img.shields.io/badge/Vite-Latest-646cff)
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Приложение для управления отзывами пользователей, разработанное на Vue 3 с использованием Vite. Позволяет просматривать, фильтровать и взаимодействовать с отзывами пользователей в удобном интерфейсе.
 
-## Customize configuration
+## 📋 Функциональность
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- Отображение списка отзывов пользователей
 
-## Project Setup
+- Фильтрация отзывов по различным критериям:
+
+- Все отзывы
+
+- Понравившиеся отзывы
+
+- Отзывы без лайка
+
+- Отзывы с высоким рейтингом (4 и выше)
+
+- Возможность отметить отзыв как понравившийся
+
+- Удаление отзывов
+
+- Адаптивный дизайн для различных устройств
+
+## 🚀 Технологии
+
+- **Vue 3** - прогрессивный JavaScript-фреймворк
+
+- **Vite** - современный инструмент сборки для быстрой разработки
+
+- **Composition API** - использование современного подхода к разработке компонентов
+
+- **Реактивность** - использование реактивных данных для динамического обновления интерфейса
+
+## 🛠️ Установка и запуск
+
+### Предварительные требования
+
+- Node.js (рекомендуется последняя стабильная версия)
+
+- npm или yarn
+
+### Шаги установки
+
+1. Клонировать репозиторий
 
 ```sh
-npm install
+
+git  clone  https://github.com/Jkerdley/vuereview.git
+
+cd  vue-reviews
+
 ```
 
-### Compile and Hot-Reload for Development
+2. Установить зависимости
 
 ```sh
-npm run dev
+
+npm  install
+
+# или
+
+yarn  install
+
 ```
 
-### Compile and Minify for Production
+3. Запустить проект в режиме разработки
 
 ```sh
-npm run build
+
+npm  run  dev
+
+# или
+
+yarn  dev
+
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+4. Открыть в браузере http://localhost:5173
+
+## 📦 Сборка для продакшена
 
 ```sh
-npm run lint
+
+npm  run  build
+
+# или
+
+yarn  build
+
+```
+
+## 🧩 Структура проекта
+
+```
+
+src/
+
+├── components/ # Компоненты приложения
+
+│ ├── FilterPanel.vue # Панель фильтрации отзывов
+
+│ ├── ReviewListItem.vue # Компонент отдельного отзыва
+
+│ └── ReviewsList.vue # Список отзывов
+
+├── App.vue # Корневой компонент
+
+└── main.js # Точка входа в приложение
+
 ```
