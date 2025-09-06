@@ -1,7 +1,8 @@
 <script setup>
 import { reactive, computed } from 'vue'
+import FilterPanel from './components/FilterPanel.vue'
+import ReviewsList from './components/ReviewsList.vue'
 
-// Отзывы с рейтингом
 const reviews = reactive([
   { id: 1, author: 'Иван Иванов', text: 'Отличный сервис!', liked: true, rating: 5 },
   { id: 2, author: 'Мария Смирнова', text: 'Довольна качеством товара.', liked: false, rating: 4 },
@@ -46,48 +47,8 @@ const setFilter = (value) => {
   <div class="container reviews">
     <h1 class="reviews__title">Отзывы</h1>
 
-    <!-- Панель фильтров -->
-    <div class="filters">
-      <button
-        v-for="filter in filterOptions"
-        class="btn btn--filter"
-        :class="{ 'btn--active': filter.active }"
-        @click="setFilter(filter.value)"
-        :key="filter.value"
-      >
-        {{ filter.label }}
-      </button>
-    </div>
-
-    <!-- Список отзывов -->
-    <ul class="review-tiles">
-      <li v-for="(review, index) in filteredReviews" :key="review.id" class="review-tiles__item">
-        <div class="review">
-          <div class="review__header">
-            <p class="review__author">{{ review.author }}</p>
-            <div class="review__rating">
-              <span v-for="n in 5" :key="`star-${n}`" class="star">
-                {{ n <= review.rating ? '★' : '☆' }}
-              </span>
-            </div>
-          </div>
-          <p class="review__text">"{{ review.text }}"</p>
-          <div class="review__actions">
-            <button @click="toggleLike(review)" class="btn btn--like">
-              {{ review.liked ? '❤️' : '🤍' }}
-            </button>
-            <button @click="removeReview(index)" class="btn btn--delete">Удалить</button>
-          </div>
-        </div>
-      </li>
-
-      <li
-        v-if="filteredReviews.length === 0"
-        class="reviews-tiles__item reviews-tiles__item--empty"
-      >
-        <p>Нет отзывов по выбранному фильтру.</p>
-      </li>
-    </ul>
+    <FilterPanel :filter-options="filterOptions" @set-filter="setFilter" />
+    <ReviewsList :reviews="filteredReviews" @toggle-like="toggleLike" @remove="removeReview" />
   </div>
 </template>
 
@@ -102,14 +63,6 @@ const setFilter = (value) => {
 .reviews__title {
   text-align: center;
   margin-bottom: 1rem;
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 2rem;
 }
 
 .btn {
